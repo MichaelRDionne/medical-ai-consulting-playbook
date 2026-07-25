@@ -11,7 +11,6 @@ Public portfolio example of building practical, human-in-the-loop automation for
 - Parses the schedule to identify today's patients.
 - Builds patient-specific kickoff prompts on the encrypted patient-records drive.
 - Stages/ launches verified clinical LLM assistant sessions with the right context.
-- Standing authorization covers reading from the practice's encrypted patient drive for this purpose only.
 
 Example flow (sanitized):
 ```
@@ -60,7 +59,7 @@ This stages the day so the clinician can jump into prepped chats with full chart
 ## What this demonstrates
 - End-to-end workflow automation thinking for real clinical operations.
 - Careful separation of concerns (EHR surface vs. encrypted drive vs. LLM surface).
-- Production-grade attention to auditability, backup, and "never lose the chart."
+- Attention to auditability, backup, and "never lose the chart," in daily production use in my own practice.
 - Experience turning daily pain points into reusable slash-command tools and supporting scripts.
 - Sanitized public version — full internal versions include additional safeguards and PHI-specific handling kept private, and no identifying details about any specific employer, practice, or EHR vendor are included here.
 
