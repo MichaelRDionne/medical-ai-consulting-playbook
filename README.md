@@ -27,6 +27,7 @@ Evaluating healthcare AI is partly technical and partly judgment. The hard quest
 - `checklists/model-evaluation-checklist.md`
 - `templates/workflow-intake.md`
 - `templates/human-review-plan.md`
+- `templates/vendor-review.md` — score a healthcare AI vendor on data boundary, PHI, human review, eval evidence, escalation, and implementation risk
 - `docs/synthetic-case-review.md`
 
 ## Worked example: clinic-day EHR workflow automation
@@ -52,7 +53,6 @@ This playbook is educational and consulting-oriented. It does not provide diagno
 ## Next build ideas
 
 - An AI-output review rubric with pass/fail examples.
-- A vendor-evaluation checklist for small healthcare practices.
 - A one-page executive briefing template for non-technical stakeholders.
 
 ## If you're here from a job posting
