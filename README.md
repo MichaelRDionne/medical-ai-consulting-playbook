@@ -58,3 +58,8 @@ This playbook is educational and consulting-oriented. It does not provide diagno
 ## If you're here from a job posting
 
 Hi! I spend my days seeing patients and my nights turning "this workflow is painful" into a runnable prototype with the guardrails built in. Want to talk clinical ops tooling, human-in-the-loop patterns, or why most "AI for clinicians" demos die in the real clinic? Reach out.
+
+
+## Fictional Vendor Assessment Example
+- [`examples/fictional-vendor-assessment/VENDOR-ASSESSMENT.md`](examples/fictional-vendor-assessment/VENDOR-ASSESSMENT.md): complete synthetic assessment generated from [`synthetic_eval_results.json`](examples/fictional-vendor-assessment/synthetic_eval_results.json) via [`generate_assessment.py`](examples/fictional-vendor-assessment/generate_assessment.py), with automatic **NO-GO** enforcement on any critical failure or dose error.
+- Run tests: `python3 -m unittest discover -s tests -v`.
