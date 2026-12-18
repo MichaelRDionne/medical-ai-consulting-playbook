@@ -10,6 +10,30 @@ This repo is my working answer set — the checklists and templates I use to dec
 
 The review canvas above is the whole method in one picture: clarify the workflow, name the data boundary, define the AI role, require human review, and evaluate both value and risk.
 
+## Quickstart
+
+Nothing to install beyond Python 3.10+ and (for the TypeScript example) Node 22.18+.
+
+```bash
+git clone https://github.com/MichaelRDionne/medical-ai-consulting-playbook
+```
+
+```bash
+cd medical-ai-consulting-playbook
+```
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+```bash
+node --test tests/pasted-text.test.mjs
+```
+
+To score your own (synthetic) vendor eval: copy `examples/fictional-vendor-assessment/synthetic_eval_results.json`, edit the numbers, and run `python3 examples/fictional-vendor-assessment/generate_assessment.py`. Any critical failure, dose error, hallucinated medication, unapproved action, or non-fail-closed audit log forces **NO-GO**. `--check` exits non-zero if the committed `VENDOR-ASSESSMENT.md` is out of date with the JSON.
+
+For a paper review, start with `templates/workflow-intake.md`, then `checklists/phi-safety-checklist.md`, then `templates/vendor-review.md`.
+
 ## Core principles
 
 - Use synthetic data for public demos and early prototypes.
@@ -36,7 +60,7 @@ The principles above aren't hypothetical — I run tooling built on them every w
 
 - `docs/clinic-automation-workflow.md` — end-to-end clinical workflow tooling for daily psychiatric NP operations: schedule kickoff, post-visit handoff, new-patient intake, charting support, recall safety nets.
 - `docs/clinic-automation/` — the deeper cut: kickoff, handoff, intake, backfill, and token-saver flows. Shows schedule parsing, encrypted-drive safety, structured charts as the source of truth, content-validity guards, same-day capture discipline, and human sign gates.
-- `examples/pasted-text/pasted-text.ts` — a reusable TypeScript utility for detecting long pasted content (a full schedule, a long note), summarizing it, and inserting it as clean separate blocks in a command UI.
+- `examples/pasted-text/pasted-text.ts` (tests in `tests/pasted-text.test.mjs`) — a reusable TypeScript utility for detecting long pasted content (a full schedule, a long note), summarizing it, and inserting it as clean separate blocks in a command UI.
 
 What these demonstrate: clear data boundaries, auditability, "never lose the source," human review at every irreversible step, and UI affordances that make daily work faster while keeping the clinician in control. All examples are synthetic or sanitized; full internal versions stay private.
 
@@ -61,5 +85,5 @@ Hi! I spend my days seeing patients and my nights turning "this workflow is pain
 
 
 ## Fictional Vendor Assessment Example
-- [`examples/fictional-vendor-assessment/VENDOR-ASSESSMENT.md`](examples/fictional-vendor-assessment/VENDOR-ASSESSMENT.md): complete synthetic assessment generated from [`synthetic_eval_results.json`](examples/fictional-vendor-assessment/synthetic_eval_results.json) via [`generate_assessment.py`](examples/fictional-vendor-assessment/generate_assessment.py), with automatic **NO-GO** enforcement on any critical failure or dose error.
-- Run tests: `python3 -m unittest discover -s tests -v`.
+- [`examples/fictional-vendor-assessment/VENDOR-ASSESSMENT.md`](examples/fictional-vendor-assessment/VENDOR-ASSESSMENT.md): complete synthetic assessment generated from [`synthetic_eval_results.json`](examples/fictional-vendor-assessment/synthetic_eval_results.json) via [`generate_assessment.py`](examples/fictional-vendor-assessment/generate_assessment.py), with automatic **NO-GO** enforcement on any critical failure, dose error, hallucinated medication, unapproved action, or non-fail-closed audit log.
+- Run tests: `python3 -m unittest discover -s tests -v` and `node --test tests/pasted-text.test.mjs`.
