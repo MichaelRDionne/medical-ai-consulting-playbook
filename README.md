@@ -79,9 +79,9 @@ This playbook is educational and consulting-oriented. It does not provide diagno
 - An AI-output review rubric with pass/fail examples.
 - A one-page executive briefing template for non-technical stakeholders.
 
-## If you're here from a job posting
+## Research & Safety Verification Scope
 
-Hi! I spend my days seeing patients and my nights turning "this workflow is painful" into a runnable prototype with the guardrails built in. Want to talk clinical ops tooling, human-in-the-loop patterns, or why most "AI for clinicians" demos die in the real clinic? Reach out.
+This playbook documents the deterministic verification and human-in-the-loop governance patterns used in our clinical AI evaluation suite: explicit data boundaries, fail-closed safety gates, and reproducible vendor-assessment rubrics.
 
 
 ## Fictional Vendor Assessment Example
