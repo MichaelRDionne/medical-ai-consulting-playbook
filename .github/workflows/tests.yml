@@ -14,3 +14,10 @@ jobs:
           python-version: "3.11"
       - name: Run vendor assessment tests
         run: python3 -m unittest discover -s tests -v
+      - name: Check committed assessment is regenerated
+        run: python3 examples/fictional-vendor-assessment/generate_assessment.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run pasted-text utility tests
+        run: node --test tests/pasted-text.test.mjs
